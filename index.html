@@ -1,161 +1,86 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101a2e">
-<title>CRL 2 — Ranking & Seasons</title>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a2e"><meta name="description" content="CRL 2 Cricket Rank League — offline rankings and seasons">
+<link rel="manifest" href="manifest.json"><title>CRL 2 — Rankings & Seasons</title>
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#edf3ff;background:#09111f}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1a2c4b,#09111f 55%);min-height:100vh}
-header{padding:22px 16px 16px;text-align:center;background:#101d33;border-bottom:1px solid #2c4162}
-h1{margin:0;font-size:25px;letter-spacing:1px}header p{margin:7px 0 0;color:#a9bbd7;font-size:13px}
-main{max-width:1000px;margin:auto;padding:14px;display:grid;gap:14px}
-.panel{background:#111e32;border:1px solid #293d5d;border-radius:16px;padding:15px;box-shadow:0 8px 24px #0003}
-h2{font-size:17px;margin:0 0 12px}.muted{color:#9fb1cd;font-size:13px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab,button{border:0;border-radius:10px;padding:10px 13px;background:#263a5b;color:#edf3ff;font-weight:700;cursor:pointer}
-.tab.active{background:#7b5cff}.primary{background:#7657ff}.danger{background:#8c3548}.green{background:#187d68}
-input,textarea,select{width:100%;border:1px solid #344b70;border-radius:10px;padding:11px;background:#091526;color:#fff;font:inherit;margin:6px 0}
-textarea{min-height:145px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid #2b3e5b}th{color:#aebfda}
-.rank{font-weight:800;color:#d9caff}.player{font-weight:700}.pill{display:inline-block;background:#263a5b;padding:4px 8px;border-radius:20px;font-size:11px}
-.cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.stat{background:#0b1728;border:1px solid #2b3e5b;border-radius:12px;padding:12px}.stat b{display:block;font-size:22px}
-.hidden{display:none!important}.notice{padding:10px;border-radius:10px;background:#182c45;color:#b9c9e2;font-size:12px}
-.progress{height:7px;background:#26344a;border-radius:20px;overflow:hidden;margin-top:6px}.progress span{display:block;height:100%;background:#8d73ff}
-.overlay{position:fixed;inset:0;background:#030711eF;display:none;place-items:center;z-index:5}.overlay.show{display:grid}.rankup{padding:28px;text-align:center;background:linear-gradient(145deg,#32245f,#102a48);border:2px solid #b89cff;border-radius:22px;width:min(90%,380px);animation:pop .45s ease}
-@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-@media(min-width:800px){main{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
-</style>
-</head>
-<body>
-<header><h1>🏆 CRICKET RANK LEAGUE</h1><p>CRL 2 · Official Rankings & Season Manager · Offline HTML</p></header>
+:root{--bg:#081222;--panel:#12213a;--panel2:#192d4b;--line:#2d4262;--txt:#f3f7ff;--muted:#afc0d9;--gold:#ffd166;--green:#43d9a3;--red:#ff7582;--blue:#83b4ff;--shadow:0 8px 24px #0004}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#07101e,#10213b);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}header{position:sticky;top:0;z-index:10;background:#0b1729f2;border-bottom:1px solid var(--line);padding:14px 15px;backdrop-filter:blur(10px)}.head{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:21px;margin:0}header p{margin:3px 0 0;color:var(--muted);font-size:12px}.status{font-size:12px;padding:7px 10px;border-radius:30px;background:#173b37;color:#8df0ca;white-space:nowrap}main{max-width:1000px;margin:auto;padding:12px}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:5px 0 13px}.nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:12px;padding:12px 9px;font-weight:750;font-size:14px;min-height:46px}.nav button.active,.primary{background:var(--gold)!important;color:#172238!important;border-color:var(--gold)!important}.green{background:#15533f!important;border-color:#2a9c75!important;color:#eafff6!important}.danger{background:#512735!important;border-color:#914252!important;color:#ffe9ed!important}.page{display:none}.page.active{display:block}.card{background:linear-gradient(160deg,#14243c,#101d32);border:1px solid var(--line);border-radius:17px;padding:15px;margin:10px 0;box-shadow:var(--shadow)}h2{font-size:18px;margin:0 0 10px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#1a2d49;border:1px solid var(--line);padding:12px;border-radius:13px}.stat b{display:block;font-size:23px;color:var(--gold)}.stat span{font-size:11px;color:var(--muted)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.stack{display:grid;gap:9px}label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}input,select,textarea{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#091629;color:var(--txt);font:inherit;min-height:45px}textarea{min-height:135px;resize:vertical}.btn{cursor:pointer}.btn:disabled{opacity:.4;cursor:not-allowed}.help{background:#0c1a2d;border:1px dashed #456080;padding:11px;border-radius:12px;color:var(--muted);font-size:13px;line-height:1.5}.playerrow,.rankrow,.historyrow{padding:12px 0;border-bottom:1px solid var(--line)}.playerrow:last-child,.rankrow:last-child,.historyrow:last-child{border:0}.pill{display:inline-block;background:#263e60;border-radius:30px;padding:4px 8px;font-size:11px;margin:2px}.exp{color:var(--gold);font-weight:850}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted)}.progress{height:8px;background:#273b58;border-radius:9px;overflow:hidden;margin-top:7px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#55a7ff,#ffd166);width:0}.hidden{display:none!important}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#294467;color:white;padding:12px 17px;border-radius:12px;z-index:50;display:none;max-width:90%;box-shadow:var(--shadow)}.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:60;padding:20px}.modal.show{display:grid}.modalbox{width:min(420px,100%);background:#172944;border:1px solid #59749b;border-radius:22px;padding:25px;text-align:center;animation:pop .35s ease}.trophy{font-size:55px;animation:bounce .8s infinite alternate}@keyframes pop{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}@keyframes bounce{to{transform:translateY(-9px) rotate(5deg)}}.footer{text-align:center;padding:18px;color:var(--muted);font-size:11px}.step{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.num{background:var(--gold);color:#182238;font-weight:900;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;flex:none}.filebox{border:2px dashed #55739c;border-radius:14px;padding:15px;text-align:center;background:#0b192d}.filebox input{margin-top:8px}.good{color:var(--green)}.warn{color:var(--gold)}
+@media(max-width:480px){.nav{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:9px}.stat b{font-size:19px}h1{font-size:18px}.head{align-items:flex-start}.status{font-size:10px}}
+</style></head><body>
+<header><div class="head"><div><h1>🏏 CRICKET RANK LEAGUE</h1><p>CRL 2 · Rankings · Match PDF Import · Seasons</p></div><div class="status" id="netStatus">● Ready offline</div></div></header>
 <main>
-<section class="panel wide">
- <div class="cardgrid">
-  <div class="stat"><span class="muted">Players</span><b id="playerCount">0</b></div>
-  <div class="stat"><span class="muted">Season</span><b id="seasonName">Season 1</b></div>
-  <div class="stat"><span class="muted">Imported reports</span><b id="imports">0</b></div>
- </div>
+<nav class="nav" aria-label="Main menu">
+<button class="active" data-page="home">🏠 Home</button><button data-page="rankings">🏆 Rankings</button><button data-page="pdf">📄 PDF Import</button><button data-page="players">👥 Players</button><button data-page="season">📅 Seasons</button><button data-page="manual">➕ Add EXP</button><button data-page="backup">💾 Backup</button><button data-page="help">❔ How to use</button>
+</nav>
+<section id="home" class="page active">
+<div class="card"><div class="stats"><div class="stat"><span>PLAYERS</span><b id="countPlayers">6</b></div><div class="stat"><span>CURRENT SEASON</span><b id="homeSeason" style="font-size:16px">Season 1</b></div><div class="stat"><span>PDF IMPORTS</span><b id="countImports">0</b></div></div></div>
+<div class="card"><h2>Welcome to CRL 2 👋</h2><p class="muted">Use the big buttons below. Your rankings save automatically on this phone, even without internet.</p><div class="stack"><button class="btn primary" onclick="go('pdf')">📄 Import a match PDF <small> — update EXP from a report</small></button><button class="btn" onclick="go('rankings')">🏆 View player rankings <small> — see who is #1</small></button><button class="btn" onclick="go('players')">👥 Manage players <small> — add or rename players</small></button><button class="btn" onclick="go('backup')">💾 Save a backup <small> — protect your league data</small></button></div></div>
+<div class="card"><h2>CRL EXP rules</h2><p>🏏 <b>BAT</b> — batting experience points</p><p>🎯 <b>BOWL</b> — bowling experience points</p><p>🧑‍⚖️ <b>UMPIRE</b> — umpiring experience points</p><div class="help">PDF imports add the EXP numbers written in the report. Check the preview carefully before pressing the green confirmation button.</div></div>
+<div class="card"><h2>Recent activity</h2><div id="recentActivity" class="muted">No imports yet.</div></div>
 </section>
-<section class="panel wide">
- <h2>Rankings</h2>
- <div class="tabs">
-  <button class="tab active" data-kind="BAT">🏏 BAT</button>
-  <button class="tab" data-kind="BOWL">🎯 BOWL</button>
-  <button class="tab" data-kind="UMPIRE">🧑‍⚖️ UMPIRE</button>
- </div>
- <div style="overflow:auto;margin-top:10px"><table><thead><tr><th>#</th><th>Player</th><th>Rank</th><th>EXP</th><th>Next rank</th><th>EXP needed</th></tr></thead><tbody id="rankingRows"></tbody></table></div>
-</section>
-<section class="panel">
- <h2>Import match report</h2>
- <p class="muted">Paste the special CRL data text generated from your match PDF analysis. A preview appears before the rankings are changed.</p>
- <textarea id="importText" placeholder="Paste CRL_IMPORT text here..."></textarea>
- <div class="row"><button class="primary" id="previewBtn">Preview import</button><button id="clearImport">Clear</button></div>
- <div id="preview" class="notice hidden" style="margin-top:10px"></div>
- <button class="green" id="applyBtn" style="width:100%;margin-top:10px" disabled>Apply to rankings</button>
- <p class="muted">Expected format example:</p>
- <pre class="notice">CRL_IMPORT
-MATCH: CRL Match 04
+<section id="rankings" class="page"><div class="card"><h2>🏆 Player rankings</h2><p class="muted">Choose a category to see the leaderboard from highest EXP to lowest.</p><div class="row"><button class="btn primary ranktab" data-kind="BAT">🏏 BAT</button><button class="btn ranktab" data-kind="BOWL">🎯 BOWL</button><button class="btn ranktab" data-kind="UMPIRE">🧑‍⚖️ UMPIRE</button></div><div id="rankList" style="margin-top:10px"></div></div></section>
+<section id="pdf" class="page"><div class="card"><h2>📄 Import match results</h2><p class="muted">Choose a CRL match PDF or a CRL text report saved on your phone. This page works offline.</p>
+<div class="help"><b>Easy steps:</b><div class="step"><span class="num">1</span><span>Tap <b>Choose file</b> and select the match report.</span></div><div class="step"><span class="num">2</span><span>Tap <b>Read & preview report</b>. Nothing changes yet.</span></div><div class="step"><span class="num">3</span><span>Check every player's BAT, BOWL and UMPIRE EXP.</span></div><div class="step"><span class="num">4</span><span>If correct, tap <b>Confirm and update rankings</b>.</span></div></div>
+<div class="filebox" style="margin-top:13px"><div style="font-size:32px">📎</div><b>Select match report</b><input type="file" id="reportFile" accept=".pdf,.txt,.csv,application/pdf,text/plain,text/csv"></div>
+<button class="btn primary" id="readPdfBtn" style="width:100%;margin-top:10px">🔍 Read & preview report</button>
+<div id="pdfMessage" class="help" style="margin-top:10px">No file selected yet.</div><div id="previewBox" class="card hidden"><h3>👀 Check before updating</h3><div id="previewContent"></div><button id="applyImport" class="btn green" style="width:100%;margin-top:12px" disabled>✅ Confirm and update rankings</button></div>
+</div>
+<div class="card"><h3>📋 Report format (important)</h3><p class="muted">For accurate offline reading, use a CRL report PDF made from this format. You can also select a .txt file containing the same text. Ordinary scanned/photo PDFs are not supported by this offline reader.</p><pre class="help">CRL_IMPORT
+MATCH: Sunday Match 01
 SEASON: Season 1
 PLAYER: Dakshit | BAT: 12 | BOWL: 4 | UMPIRE: 0
 PLAYER: Vivek | BAT: 8 | BOWL: 10 | UMPIRE: 2
-END_CRL_IMPORT</pre>
+END_CRL_IMPORT</pre><button class="btn" id="downloadTemplate" style="width:100%">⬇️ Download editable report template</button><p class="small muted">PDF note: this build reads simple text-based CRL PDFs and CRL-generated reports. It cannot read scanned image PDFs or every complex PDF layout without a separate OCR/PDF engine.</p></div>
 </section>
-<section class="panel">
- <h2>Season manager</h2>
- <label class="muted">Current season name</label><input id="seasonInput" value="Season 1">
- <div class="row"><button id="saveSeason">Save name</button><button class="primary" id="finishSeason">Finish season</button></div>
- <p class="muted">Finishing a season saves a recap and starts the next season without deleting lifetime EXP.</p>
- <div id="seasonHistory" class="muted" style="margin-top:10px"></div>
-</section>
-<section class="panel">
- <h2>Players</h2>
- <div class="row"><input id="newPlayer" placeholder="New player name"><button id="addPlayer">Add player</button></div>
- <div id="playersList" class="muted"></div>
-</section>
-<section class="panel">
- <h2>Backup & data</h2>
- <div class="row"><button id="exportBtn">Export backup</button><button id="importBackupBtn">Import backup</button></div>
- <input type="file" id="backupFile" accept="application/json,.json" class="hidden">
- <button class="danger" id="resetBtn" style="margin-top:10px">Reset all CRL 2 data</button>
- <p class="muted">Data is saved on this device in this browser. Export backups regularly.</p>
-</section>
+<section id="players" class="page"><div class="card"><h2>👥 Player management</h2><p class="muted">Add a player here. Their EXP starts at zero.</p><label for="newPlayer">New player's name</label><input id="newPlayer" maxlength="32" placeholder="Example: Rahul"><button class="btn primary" id="addPlayer" style="width:100%;margin-top:9px">➕ Add this player</button><div id="playersList" style="margin-top:14px"></div></div></section>
+<section id="season" class="page"><div class="card"><h2>📅 Season manager</h2><p class="muted">Give your current season a name. Finish it to save a season summary and begin a fresh season.</p><label for="seasonInput">Current season name</label><input id="seasonInput" maxlength="40"><button class="btn primary" id="saveSeason" style="width:100%;margin-top:9px">💾 Save season name</button><button class="btn green" id="finishSeason" style="width:100%;margin-top:9px">🏁 Finish season & start next</button><div class="help" style="margin-top:10px">Finishing a season resets season EXP only. Lifetime EXP and all-time rankings stay safe.</div><h3 style="margin-top:18px">Past seasons</h3><div id="seasonHistory" class="muted">No completed seasons yet.</div></div></section>
+<section id="manual" class="page"><div class="card"><h2>➕ Add EXP manually</h2><p class="muted">Use this if you don't have a PDF. Choose a player, category and number of points.</p><label for="manualPlayer">1. Choose player</label><select id="manualPlayer"></select><label for="manualKind">2. Choose EXP category</label><select id="manualKind"><option value="BAT">🏏 BAT — batting</option><option value="BOWL">🎯 BOWL — bowling</option><option value="UMPIRE">🧑‍⚖️ UMPIRE — umpiring</option></select><label for="manualAmount">3. EXP points to add (or subtract)</label><input id="manualAmount" type="number" value="1" min="-100000" max="100000"><label for="manualReason">4. Reason (optional)</label><input id="manualReason" maxlength="80" placeholder="Example: Match 5 score"><button id="addManual" class="btn primary" style="width:100%;margin-top:12px">✅ Save EXP change</button><div class="help" style="margin-top:12px">This changes only the selected player's chosen category. You can use a negative number to correct an earlier mistake.</div></div></section>
+<section id="backup" class="page"><div class="card"><h2>💾 Backup & restore</h2><p class="muted">A backup is a copy of all your CRL players, EXP, imports and seasons. Save one after matchdays.</p><button class="btn primary" id="exportBackup" style="width:100%">⬇️ Download CRL backup</button><label for="backupFile">Choose an old CRL backup to restore</label><input type="file" id="backupFile" accept=".json,application/json"><button class="btn" id="restoreBackup" style="width:100%;margin-top:9px">♻️ Restore selected backup</button><div class="help" style="margin-top:12px">Restore replaces the current data on this device. Export a backup first so you can recover if needed.</div></div><div class="card"><h3>📲 Install on phone</h3><p class="muted">Open the site in Chrome, tap the three-dot menu, then choose <b>Add to Home screen</b> or <b>Install app</b>.</p><p id="installState" class="small good">Offline cache will be available after the service worker installs successfully.</p></div></section>
+<section id="help" class="page"><div class="card"><h2>❔ What does each button do?</h2><div class="step"><span class="num">1</span><span><b>Home:</b> quick overview and shortcuts.</span></div><div class="step"><span class="num">2</span><span><b>Rankings:</b> shows player order for BAT, BOWL or UMPIRE.</span></div><div class="step"><span class="num">3</span><span><b>PDF Import:</b> reads a supported report, previews EXP and applies it only after confirmation.</span></div><div class="step"><span class="num">4</span><span><b>Players:</b> add players to your CRL league.</span></div><div class="step"><span class="num">5</span><span><b>Seasons:</b> name, finish and review seasons.</span></div><div class="step"><span class="num">6</span><span><b>Add EXP:</b> manually add or correct points for one player.</span></div><div class="step"><span class="num">7</span><span><b>Backup:</b> download or restore your league data.</span></div><div class="help">Tip: Always make a backup before restoring data or starting a major season change.</div></div></section>
+<div class="footer">CRL 2 · Saves on this device · Designed for offline matchdays</div>
 </main>
-<div class="overlay" id="overlay"><div class="rankup"><div style="font-size:40px">🏆</div><div class="muted">RANK UP!</div><h2 id="rankupPlayer">Player</h2><div id="rankupDetail" style="font-size:22px;font-weight:900">NEW RANK</div><button class="primary" id="rankupNext">Continue</button></div></div>
+<div class="toast" id="toast" role="status"></div><div class="modal" id="rankModal"><div class="modalbox"><div class="trophy">🏆</div><div class="muted">RANK UP!</div><h2 id="modalPlayer">Player</h2><div id="modalDetail" style="font-size:22px;font-weight:900;color:var(--gold)">New rank</div><p class="muted">Great performance! Keep climbing.</p><button class="btn primary" id="modalClose" style="width:100%">Continue</button></div></div>
 <script>
-const KEY='crl_ranking_manager_v1';
-const rankSteps=[
- {name:'Rookie',exp:0},{name:'Bronze 1',exp:100},{name:'Bronze 2',exp:200},{name:'Bronze 3',exp:300},
- {name:'Silver 1',exp:450},{name:'Silver 2',exp:600},{name:'Silver 3',exp:750},
- {name:'Gold 1',exp:950},{name:'Gold 2',exp:1150},{name:'Gold 3',exp:1350},
- {name:'Platinum 1',exp:1600},{name:'Platinum 2',exp:1850},{name:'Platinum 3',exp:2100},
- {name:'Diamond 1',exp:2400},{name:'Diamond 2',exp:2700},{name:'Grand Master 1',exp:3000},
- {name:'Grand Master 2',exp:3500},{name:'Grand Master 3',exp:4000},{name:'Grand Master 4',exp:4500},
- {name:'Grand Master 5',exp:5000},{name:'Grand Master 6',exp:5500}
-];
-let data=load();
-function blankPlayer(name){return {name,exp:{BAT:0,BOWL:0,UMPIRE:0}}}
-function load(){try{let d=JSON.parse(localStorage.getItem(KEY));if(d&&d.players)return d}catch(e){}return {players:['Dakshit','Vivek','Jai','Shiva','Sandeep','Kanisk'].map(blankPlayer),season:'Season 1',imports:0,history:[],matches:[]}}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-let currentKind='BAT',pending=null,rankupQueue=[];
-function rankFor(exp){let i=0;for(let n=0;n<rankSteps.length;n++)if(exp>=rankSteps[n].exp)i=n;return {current:rankSteps[i],next:rankSteps[i+1]||null,index:i}}
-function render(){
- document.getElementById('playerCount').textContent=data.players.length;
- document.getElementById('seasonName').textContent=data.season;
- document.getElementById('imports').textContent=data.imports;
- document.getElementById('seasonInput').value=data.season;
- let sorted=[...data.players].sort((a,b)=>b.exp[currentKind]-a.exp[currentKind]);
- document.getElementById('rankingRows').innerHTML=sorted.map((p,i)=>{let r=rankFor(p.exp[currentKind]),need=r.next?Math.max(0,r.next.exp-p.exp[currentKind]):0;return `<tr><td>${i+1}</td><td class="player">${escapeHTML(p.name)}</td><td class="rank">${r.current.name}</td><td>${p.exp[currentKind]}</td><td>${r.next?r.next.name:'MAX RANK'}</td><td>${r.next?need+' EXP':'—'}</td></tr>`}).join('')||'<tr><td colspan="6">No players yet</td></tr>';
- document.getElementById('playersList').innerHTML=data.players.map(p=>`<div style="padding:7px 0;border-bottom:1px solid #2b3e5b">${escapeHTML(p.name)} <span class="pill">BAT ${p.exp.BAT} · BOWL ${p.exp.BOWL} · UMPIRE ${p.exp.UMPIRE}</span></div>`).join('');
- document.getElementById('seasonHistory').innerHTML=data.history.length?data.history.slice().reverse().map(h=>`<div style="padding:8px 0;border-bottom:1px solid #2b3e5b"><b>${escapeHTML(h.name)}</b> · ${h.matches} imported report(s) · ${new Date(h.date).toLocaleDateString()}</div>`).join(''):'No completed seasons yet.';
-}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentKind=b.dataset.kind;render()});
-document.getElementById('addPlayer').onclick=()=>{let n=document.getElementById('newPlayer').value.trim();if(!n)return;if(data.players.some(p=>p.name.toLowerCase()===n.toLowerCase()))return alert('Player already exists.');data.players.push(blankPlayer(n));document.getElementById('newPlayer').value='';save()};
-function parseImport(raw){
- let lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
- if(!lines[0]?.startsWith('CRL_IMPORT'))throw Error('Missing CRL_IMPORT header.');
- let out={match:'Imported match',season:data.season,players:[]};
- for(let line of lines){
-  if(line.startsWith('MATCH:'))out.match=line.slice(6).trim();
-  else if(line.startsWith('SEASON:'))out.season=line.slice(7).trim();
-  else if(line.startsWith('PLAYER:')){
-   let bits=line.slice(7).split('|').map(x=>x.trim()),name=bits.shift();
-   if(!name)throw Error('A PLAYER line has no name.');
-   let item={name,BAT:0,BOWL:0,UMPIRE:0};
-   bits.forEach(b=>{let m=b.match(/^(BAT|BOWL|UMPIRE)\s*:\s*(-?\d+(?:\.\d+)?)$/i);if(!m)throw Error('Invalid value: '+b);item[m[1].toUpperCase()]=Number(m[2])});
-   out.players.push(item);
-  }
- }
- if(!out.players.length)throw Error('No PLAYER lines found.');
- return out;
-}
-document.getElementById('previewBtn').onclick=()=>{
- try{pending=parseImport(document.getElementById('importText').value);let text=`<b>${escapeHTML(pending.match)}</b> · ${escapeHTML(pending.season)}<br>${pending.players.length} player entries found:<br>`+pending.players.map(p=>`${escapeHTML(p.name)} — BAT ${p.BAT}, BOWL ${p.BOWL}, UMPIRE ${p.UMPIRE}`).join('<br>');let box=document.getElementById('preview');box.innerHTML=text;box.classList.remove('hidden');document.getElementById('applyBtn').disabled=false}
- catch(e){pending=null;document.getElementById('preview').textContent='Import error: '+e.message;document.getElementById('preview').classList.remove('hidden');document.getElementById('applyBtn').disabled=true}
-};
-document.getElementById('applyBtn').onclick=()=>{
- if(!pending)return;
- rankupQueue=[];
- pending.players.forEach(row=>{
-  let p=data.players.find(x=>x.name.toLowerCase()===row.name.toLowerCase());
-  if(!p){p=blankPlayer(row.name);data.players.push(p)}
-  ['BAT','BOWL','UMPIRE'].forEach(k=>{let old=rankFor(p.exp[k]).index;p.exp[k]+=row[k];let now=rankFor(p.exp[k]).index;if(now>old)rankupQueue.push({name:p.name,kind:k,rank:rankSteps[now].name})});
- });
- data.imports++;data.matches.push({match:pending.match,season:pending.season,date:Date.now(),players:pending.players});
- save();document.getElementById('preview').textContent='Import applied successfully. Rankings updated.';document.getElementById('applyBtn').disabled=true;pending=null;showNextRank();
-};
-function showNextRank(){if(!rankupQueue.length){document.getElementById('overlay').classList.remove('show');return}let x=rankupQueue.shift();document.getElementById('rankupPlayer').textContent=x.name+' · '+x.kind;document.getElementById('rankupDetail').textContent=x.rank;document.getElementById('overlay').classList.add('show')}
-document.getElementById('rankupNext').onclick=showNextRank;
-document.getElementById('clearImport').onclick=()=>{document.getElementById('importText').value='';document.getElementById('preview').classList.add('hidden');pending=null;document.getElementById('applyBtn').disabled=true};
-document.getElementById('saveSeason').onclick=()=>{data.season=document.getElementById('seasonInput').value.trim()||'Season 1';save()};
-document.getElementById('finishSeason').onclick=()=>{if(!confirm('Finish '+data.season+' and save its recap?'))return;data.history.push({name:data.season,matches:data.matches.filter(m=>m.season===data.season).length,date:Date.now()});let n=data.history.length+1;data.season='Season '+n;save();alert('Season recap saved. New season started.')};
-document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='CRL2-backup.json';a.click();URL.revokeObjectURL(a.href)};
-document.getElementById('importBackupBtn').onclick=()=>document.getElementById('backupFile').click();
-document.getElementById('backupFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.players||!Array.isArray(d.players))throw Error();data=d;save();alert('Backup restored.')}catch(err){alert('Invalid CRL backup file.')}};r.readAsText(f)};
-document.getElementById('resetBtn').onclick=()=>{if(confirm('Delete all CRL 2 data on this device? Export a backup first if needed.')){localStorage.removeItem(KEY);data=load();save()}};
-render();
-</script>
-</body>
-</html>
+'use strict';
+const STORAGE='crl2_rank_seasons_v3';
+const starter=['Dakshit','Vivek','Jai','Shiva','Sandeep','Kanisk'];
+const fresh=()=>({version:3,season:'Season 1',seasonNo:1,players:starter.map((name,i)=>({id:'p'+(i+1),name,exp:{BAT:0,BOWL:0,UMPIRE:0},seasonExp:{BAT:0,BOWL:0,UMPIRE:0}})),imports:[],history:[],activity:[]});
+let db;try{db=JSON.parse(localStorage.getItem(STORAGE))||fresh()}catch(e){db=fresh()}
+function normalize(){db.version=3;db.players=Array.isArray(db.players)?db.players:[];db.imports=Array.isArray(db.imports)?db.imports:[];db.history=Array.isArray(db.history)?db.history:[];db.activity=Array.isArray(db.activity)?db.activity:[];db.players.forEach(p=>{p.exp=p.exp||{BAT:0,BOWL:0,UMPIRE:0};p.seasonExp=p.seasonExp||{BAT:0,BOWL:0,UMPIRE:0};['BAT','BOWL','UMPIRE'].forEach(k=>{p.exp[k]=Number(p.exp[k])||0;p.seasonExp[k]=Number(p.seasonExp[k])||0})})}normalize();
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(STORAGE,JSON.stringify(db));refresh()}
+function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));refresh();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function rankInfo(exp){let tiers=[['Rookie',0],['Bronze 1',100],['Bronze 2',200],['Bronze 3',300],['Silver 1',400],['Silver 2',500],['Silver 3',600],['Gold 1',700],['Gold 2',800],['Gold 3',900],['Platinum 1',1000],['Platinum 2',1200],['Platinum 3',1400],['Diamond 1',1600],['Diamond 2',1800],['Diamond 3',2000],['Master 1',2200],['Master 2',2400],['Grand Master 1',2600],['Grand Master 2',2700],['Grand Master 3',2800],['Grand Master 4',2900],['Grand Master 5',2950],['Grand Master 6',3000]];let ix=0;for(let i=0;i<tiers.length;i++)if(exp>=tiers[i][1])ix=i;let next=tiers[ix+1];return{name:tiers[ix][0],next:next?next[0]:'MAX RANK',needed:next?Math.max(0,next[1]-exp):0,progress:next?Math.min(100,((exp-tiers[ix][1])/(next[1]-tiers[ix][1]))*100):100}}
+let activeKind='BAT';
+function renderRanks(){let arr=[...db.players].sort((a,b)=>b.exp[activeKind]-a.exp[activeKind]||a.name.localeCompare(b.name));$('rankList').innerHTML=arr.length?arr.map((p,i)=>{let r=rankInfo(p.exp[activeKind]);return `<div class="rankrow"><div class="row" style="align-items:center"><div style="font-size:21px;width:35px">${i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1)}</div><div style="flex:3"><b>${esc(p.name)}</b><div class="small muted">${r.name} · Next: ${r.next}</div></div><div class="exp">${p.exp[activeKind].toLocaleString()} EXP</div></div><div class="progress"><span style="width:${r.progress}%"></span></div><div class="small muted" style="margin-top:4px">${r.needed? r.needed+' EXP to '+r.next:'Top rank achieved!'}</div></div>`}).join(''):'<p class="muted">No players yet. Add a player first.</p>'}
+document.querySelectorAll('.ranktab').forEach(b=>b.onclick=()=>{activeKind=b.dataset.kind;document.querySelectorAll('.ranktab').forEach(x=>x.classList.toggle('primary',x===b));renderRanks()});
+function renderPlayers(){ $('playersList').innerHTML=db.players.length?db.players.map(p=>`<div class="playerrow"><b>${esc(p.name)}</b><div class="row small" style="margin-top:5px"><span>BAT <b class="exp">${p.exp.BAT}</b></span><span>BOWL <b class="exp">${p.exp.BOWL}</b></span><span>UMPIRE <b class="exp">${p.exp.UMPIRE}</b></span></div><div class="row" style="margin-top:7px"><button class="btn" onclick="renamePlayer('${p.id}')">✏️ Rename</button><button class="btn danger" onclick="deletePlayer('${p.id}')">Remove</button></div></div>`).join(''):'<p class="muted">No players yet.</p>'; $('manualPlayer').innerHTML=db.players.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}
+function refresh(){ $('countPlayers').textContent=db.players.length;$('homeSeason').textContent=db.season;$('countImports').textContent=db.imports.length;$('seasonInput').value=db.season;renderRanks();renderPlayers();$('seasonHistory').innerHTML=db.history.length?db.history.slice().reverse().map(h=>`<div class="historyrow"><b>${esc(h.name)}</b><div class="small muted">${esc(h.date)} · ${h.playerCount} players · ${h.totalExp} season EXP awarded</div></div>`).join(''):'No completed seasons yet.';$('recentActivity').innerHTML=db.activity.length?db.activity.slice(-5).reverse().map(a=>`<div class="historyrow"><b>${esc(a.title)}</b><div class="small muted">${esc(a.detail)} · ${esc(a.date)}</div></div>`).join(''):'No imports or EXP changes yet.'}
+function addActivity(title,detail){db.activity.push({title,detail,date:new Date().toLocaleString()});db.activity=db.activity.slice(-40)}
+$('addPlayer').onclick=()=>{let n=$('newPlayer').value.trim();if(!n)return toast('Type a player name first.');if(db.players.some(p=>p.name.toLowerCase()===n.toLowerCase()))return toast('That player is already in CRL.');db.players.push({id:'p'+Date.now(),name:n,exp:{BAT:0,BOWL:0,UMPIRE:0},seasonExp:{BAT:0,BOWL:0,UMPIRE:0}});$('newPlayer').value='';save();toast(n+' added!')};
+window.renamePlayer=id=>{let p=db.players.find(x=>x.id===id);if(!p)return;let n=prompt('Enter the new player name:',p.name);if(n&&n.trim()){p.name=n.trim().slice(0,32);save();toast('Player name updated.')}};
+window.deletePlayer=id=>{let p=db.players.find(x=>x.id===id);if(p&&confirm('Remove '+p.name+' from this CRL device? This does not remove their old EXP from backups.')){db.players=db.players.filter(x=>x.id!==id);save();toast('Player removed.')}};
+function showRankUp(before){for(let p of db.players){for(let k of ['BAT','BOWL','UMPIRE']){let old=rankInfo(before[p.id]?.[k]||0).name,now=rankInfo(p.exp[k]).name;if(old!==now){$('modalPlayer').textContent=p.name;$('modalDetail').textContent=k+' · '+now;$('rankModal').classList.add('show');return}}}}
+$('modalClose').onclick=()=>$('rankModal').classList.remove('show');
+function parseReport(text){let lines=text.replace(/\r/g,'').split('\n').map(x=>x.trim()).filter(Boolean);let match=(lines.find(x=>/^MATCH\s*:/i.test(x))||'').split(':').slice(1).join(':').trim();let season=(lines.find(x=>/^SEASON\s*:/i.test(x))||'').split(':').slice(1).join(':').trim()||db.season;let players=[];for(let line of lines){if(!/^PLAYER\s*:/i.test(line))continue;let body=line.replace(/^PLAYER\s*:/i,'').trim(),parts=body.split('|'),name=parts.shift().trim(),obj={name,BAT:0,BOWL:0,UMPIRE:0};for(let part of parts){let m=part.match(/^\s*(BAT|BOWL|UMPIRE)\s*:\s*(-?\d+)\s*$/i);if(m)obj[m[1].toUpperCase()]=Number(m[2])}if(name)players.push(obj)}if(!match||!players.length)throw Error('Could not find MATCH and PLAYER lines. Please use the CRL_IMPORT format shown below.');if(players.some(p=>!db.players.some(x=>x.name.toLowerCase()===p.name.toLowerCase())))throw Error('A player in the report is not in your Players list. Add or rename the player first.');let key=(season+'|'+match).toLowerCase();if(db.imports.some(x=>x.key===key))throw Error('This match and season have already been imported. Duplicate blocked!');return{match,season,players,key}}
+function decodePdfLiteral(s){return s.replace(/\\([\\()])/g,'$1').replace(/\\n/g,' ').replace(/\\r/g,' ').replace(/\\t/g,' ').replace(/\\([0-7]{1,3})/g,(_,o)=>String.fromCharCode(parseInt(o,8)))}
+async function readPdfText(file){let buf=await file.arrayBuffer(),bytes=new Uint8Array(buf),raw=new TextDecoder('latin1').decode(bytes);if(!raw.startsWith('%PDF-'))throw Error('Not a PDF file.');let out=[];let re=/\(((?:\\.|[^\\)])*)\)\s*Tj/g,m;while((m=re.exec(raw)))out.push(decodePdfLiteral(m[1]));let arrRe=/\[((?:.|\n)*?)\]\s*TJ/g,a;while((a=arrRe.exec(raw))){let rr=/\(((?:\\.|[^\\)])*)\)/g,z;while((z=rr.exec(a[1])))out.push(decodePdfLiteral(z[1]))}let joined=out.join('\n');if(!joined.trim())throw Error('This PDF has no simple readable text layer. It may be scanned, compressed or use a complex font. Try a CRL text (.txt) report instead.');return joined}
+let pending=null;
+$('readPdfBtn').onclick=async()=>{let f=$('reportFile').files[0];if(!f)return toast('Choose a PDF or TXT report first.');$('pdfMessage').textContent='Reading your report…';$('previewBox').classList.add('hidden');$('applyImport').disabled=true;try{let text;if(/\.pdf$/i.test(f.name)||f.type==='application/pdf')text=await readPdfText(f);else text=await f.text();pending=parseReport(text);let rows=pending.players.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.BAT>0?'+':''}${p.BAT}</td><td>${p.BOWL>0?'+':''}${p.BOWL}</td><td>${p.UMPIRE>0?'+':''}${p.UMPIRE}</td></tr>`).join('');$('previewContent').innerHTML=`<p><b>Match:</b> ${esc(pending.match)}<br><b>Season:</b> ${esc(pending.season)}<br><b>Players found:</b> ${pending.players.length}</p><div class="tablewrap"><table style="min-width:420px"><thead><tr><th>Player</th><th>BAT EXP</th><th>BOWL EXP</th><th>UMPIRE EXP</th></tr></thead><tbody>${rows}</tbody></table></div><p class="small warn">Check that every number is correct. No EXP has changed yet.</p>`;$('previewBox').classList.remove('hidden');$('applyImport').disabled=false;$('pdfMessage').innerHTML='<span class="good">✓ Report read successfully. Review the preview below.</span>'}catch(e){pending=null;$('pdfMessage').innerHTML='<span class="warn">⚠ '+esc(e.message)+'</span>';toast('Could not read report.')}};
+$('applyImport').onclick=()=>{if(!pending)return;let before={};db.players.forEach(p=>before[p.id]={...p.exp});pending.players.forEach(row=>{let p=db.players.find(x=>x.name.toLowerCase()===row.name.toLowerCase());['BAT','BOWL','UMPIRE'].forEach(k=>{p.exp[k]=Math.max(0,p.exp[k]+row[k]);p.seasonExp[k]=Math.max(0,p.seasonExp[k]+row[k])})});db.imports.push({key:pending.key,match:pending.match,season:pending.season,date:new Date().toLocaleString(),players:pending.players});addActivity('PDF imported',pending.match+' · '+pending.season);save();showRankUp(before);pending=null;$('previewBox').classList.add('hidden');$('reportFile').value='';$('pdfMessage').innerHTML='<span class="good">✓ Match imported. Rankings updated and saved on this phone.</span>' ;toast('EXP and rankings updated!')};
+$('reportFile').onchange=()=>{$('pdfMessage').textContent=$('reportFile').files[0]?'Selected: '+$('reportFile').files[0].name:'No file selected yet.'};
+$('downloadTemplate').onclick=()=>{let t='CRL_IMPORT\nMATCH: Sunday Match 01\nSEASON: '+db.season+'\nPLAYER: Dakshit | BAT: 12 | BOWL: 4 | UMPIRE: 0\nPLAYER: Vivek | BAT: 8 | BOWL: 10 | UMPIRE: 2\nEND_CRL_IMPORT\n';download(t,'CRL_Match_Report_Template.txt','text/plain')};
+function download(data,name,type){let u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+$('addManual').onclick=()=>{let p=db.players.find(x=>x.id===$('manualPlayer').value),k=$('manualKind').value,n=Number($('manualAmount').value);if(!p||!Number.isFinite(n)||!n||Math.abs(n)>100000)return toast('Choose a player and enter a valid non-zero EXP amount.');let before={};db.players.forEach(x=>before[x.id]={...x.exp});p.exp[k]=Math.max(0,p.exp[k]+n);p.seasonExp[k]=Math.max(0,p.seasonExp[k]+n);addActivity('Manual EXP update',p.name+' · '+k+' · '+n);save();showRankUp(before);toast('EXP saved successfully.')};
+$('saveSeason').onclick=()=>{let n=$('seasonInput').value.trim();if(!n)return toast('Enter a season name.');db.season=n;save();toast('Season name saved.')};
+$('finishSeason').onclick=()=>{if(!confirm('Finish '+db.season+' and start a new season? Lifetime EXP will stay unchanged.'))return;let total=db.players.reduce((s,p)=>s+p.seasonExp.BAT+p.seasonExp.BOWL+p.seasonExp.UMPIRE,0);db.history.push({name:db.season,date:new Date().toLocaleDateString(),playerCount:db.players.length,totalExp:total,players:db.players.map(p=>({name:p.name,seasonExp:{...p.seasonExp}}))});db.players.forEach(p=>p.seasonExp={BAT:0,BOWL:0,UMPIRE:0});db.seasonNo++;db.season='Season '+db.seasonNo;addActivity('Season finished',db.season+' started');save();toast('New season started. Lifetime EXP is safe.')};
+$('exportBackup').onclick=()=>download(JSON.stringify(db,null,2),'CRL2_Backup_'+new Date().toISOString().slice(0,10)+'.json','application/json');
+$('restoreBackup').onclick=async()=>{let f=$('backupFile').files[0];if(!f)return toast('Choose a JSON backup first.');try{let d=JSON.parse(await f.text());if(!Array.isArray(d.players)||!Array.isArray(d.imports)||!Array.isArray(d.history))throw Error();if(!confirm('Replace the current CRL data with this backup? Export a backup first if needed.'))return;db=d;normalize();save();toast('Backup restored successfully.')}catch(e){toast('Invalid CRL backup file.')}};
+$('resetBtn')?.addEventListener('click',()=>{});
+$('netStatus').textContent=navigator.onLine?'● Online':'● Offline ready';window.addEventListener('online',()=>$('netStatus').textContent='● Online');window.addEventListener('offline',()=>$('netStatus').textContent='● Offline ready');
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').then(()=>$('installState').textContent='✓ Offline app cache registered.').catch(()=>$('installState').textContent='Service worker could not register. Check sw.js.');
+refresh();
+</script></body></html>
