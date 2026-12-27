@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a2e">
+<title>CRL 2 — Ranking & Seasons</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#edf3ff;background:#09111f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1a2c4b,#09111f 55%);min-height:100vh}
+header{padding:22px 16px 16px;text-align:center;background:#101d33;border-bottom:1px solid #2c4162}
+h1{margin:0;font-size:25px;letter-spacing:1px}header p{margin:7px 0 0;color:#a9bbd7;font-size:13px}
+main{max-width:1000px;margin:auto;padding:14px;display:grid;gap:14px}
+.panel{background:#111e32;border:1px solid #293d5d;border-radius:16px;padding:15px;box-shadow:0 8px 24px #0003}
+h2{font-size:17px;margin:0 0 12px}.muted{color:#9fb1cd;font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab,button{border:0;border-radius:10px;padding:10px 13px;background:#263a5b;color:#edf3ff;font-weight:700;cursor:pointer}
+.tab.active{background:#7b5cff}.primary{background:#7657ff}.danger{background:#8c3548}.green{background:#187d68}
+input,textarea,select{width:100%;border:1px solid #344b70;border-radius:10px;padding:11px;background:#091526;color:#fff;font:inherit;margin:6px 0}
+textarea{min-height:145px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid #2b3e5b}th{color:#aebfda}
+.rank{font-weight:800;color:#d9caff}.player{font-weight:700}.pill{display:inline-block;background:#263a5b;padding:4px 8px;border-radius:20px;font-size:11px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.stat{background:#0b1728;border:1px solid #2b3e5b;border-radius:12px;padding:12px}.stat b{display:block;font-size:22px}
+.hidden{display:none!important}.notice{padding:10px;border-radius:10px;background:#182c45;color:#b9c9e2;font-size:12px}
+.progress{height:7px;background:#26344a;border-radius:20px;overflow:hidden;margin-top:6px}.progress span{display:block;height:100%;background:#8d73ff}
+.overlay{position:fixed;inset:0;background:#030711eF;display:none;place-items:center;z-index:5}.overlay.show{display:grid}.rankup{padding:28px;text-align:center;background:linear-gradient(145deg,#32245f,#102a48);border:2px solid #b89cff;border-radius:22px;width:min(90%,380px);animation:pop .45s ease}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@media(min-width:800px){main{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><h1>🏆 CRICKET RANK LEAGUE</h1><p>CRL 2 · Official Rankings & Season Manager · Offline HTML</p></header>
+<main>
+<section class="panel wide">
+ <div class="cardgrid">
+  <div class="stat"><span class="muted">Players</span><b id="playerCount">0</b></div>
+  <div class="stat"><span class="muted">Season</span><b id="seasonName">Season 1</b></div>
+  <div class="stat"><span class="muted">Imported reports</span><b id="imports">0</b></div>
+ </div>
+</section>
+<section class="panel wide">
+ <h2>Rankings</h2>
+ <div class="tabs">
+  <button class="tab active" data-kind="BAT">🏏 BAT</button>
+  <button class="tab" data-kind="BOWL">🎯 BOWL</button>
+  <button class="tab" data-kind="UMPIRE">🧑‍⚖️ UMPIRE</button>
+ </div>
+ <div style="overflow:auto;margin-top:10px"><table><thead><tr><th>#</th><th>Player</th><th>Rank</th><th>EXP</th><th>Next rank</th><th>EXP needed</th></tr></thead><tbody id="rankingRows"></tbody></table></div>
+</section>
+<section class="panel">
+ <h2>Import match report</h2>
+ <p class="muted">Paste the special CRL data text generated from your match PDF analysis. A preview appears before the rankings are changed.</p>
+ <textarea id="importText" placeholder="Paste CRL_IMPORT text here..."></textarea>
+ <div class="row"><button class="primary" id="previewBtn">Preview import</button><button id="clearImport">Clear</button></div>
+ <div id="preview" class="notice hidden" style="margin-top:10px"></div>
+ <button class="green" id="applyBtn" style="width:100%;margin-top:10px" disabled>Apply to rankings</button>
+ <p class="muted">Expected format example:</p>
+ <pre class="notice">CRL_IMPORT
+MATCH: CRL Match 04
+SEASON: Season 1
+PLAYER: Dakshit | BAT: 12 | BOWL: 4 | UMPIRE: 0
+PLAYER: Vivek | BAT: 8 | BOWL: 10 | UMPIRE: 2
+END_CRL_IMPORT</pre>
+</section>
+<section class="panel">
+ <h2>Season manager</h2>
+ <label class="muted">Current season name</label><input id="seasonInput" value="Season 1">
+ <div class="row"><button id="saveSeason">Save name</button><button class="primary" id="finishSeason">Finish season</button></div>
+ <p class="muted">Finishing a season saves a recap and starts the next season without deleting lifetime EXP.</p>
+ <div id="seasonHistory" class="muted" style="margin-top:10px"></div>
+</section>
+<section class="panel">
+ <h2>Players</h2>
+ <div class="row"><input id="newPlayer" placeholder="New player name"><button id="addPlayer">Add player</button></div>
+ <div id="playersList" class="muted"></div>
+</section>
+<section class="panel">
+ <h2>Backup & data</h2>
+ <div class="row"><button id="exportBtn">Export backup</button><button id="importBackupBtn">Import backup</button></div>
+ <input type="file" id="backupFile" accept="application/json,.json" class="hidden">
+ <button class="danger" id="resetBtn" style="margin-top:10px">Reset all CRL 2 data</button>
+ <p class="muted">Data is saved on this device in this browser. Export backups regularly.</p>
+</section>
+</main>
+<div class="overlay" id="overlay"><div class="rankup"><div style="font-size:40px">🏆</div><div class="muted">RANK UP!</div><h2 id="rankupPlayer">Player</h2><div id="rankupDetail" style="font-size:22px;font-weight:900">NEW RANK</div><button class="primary" id="rankupNext">Continue</button></div></div>
+<script>
+const KEY='crl_ranking_manager_v1';
+const rankSteps=[
+ {name:'Rookie',exp:0},{name:'Bronze 1',exp:100},{name:'Bronze 2',exp:200},{name:'Bronze 3',exp:300},
+ {name:'Silver 1',exp:450},{name:'Silver 2',exp:600},{name:'Silver 3',exp:750},
+ {name:'Gold 1',exp:950},{name:'Gold 2',exp:1150},{name:'Gold 3',exp:1350},
+ {name:'Platinum 1',exp:1600},{name:'Platinum 2',exp:1850},{name:'Platinum 3',exp:2100},
+ {name:'Diamond 1',exp:2400},{name:'Diamond 2',exp:2700},{name:'Grand Master 1',exp:3000},
+ {name:'Grand Master 2',exp:3500},{name:'Grand Master 3',exp:4000},{name:'Grand Master 4',exp:4500},
+ {name:'Grand Master 5',exp:5000},{name:'Grand Master 6',exp:5500}
+];
+let data=load();
+function blankPlayer(name){return {name,exp:{BAT:0,BOWL:0,UMPIRE:0}}}
+function load(){try{let d=JSON.parse(localStorage.getItem(KEY));if(d&&d.players)return d}catch(e){}return {players:['Dakshit','Vivek','Jai','Shiva','Sandeep','Kanisk'].map(blankPlayer),season:'Season 1',imports:0,history:[],matches:[]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let currentKind='BAT',pending=null,rankupQueue=[];
+function rankFor(exp){let i=0;for(let n=0;n<rankSteps.length;n++)if(exp>=rankSteps[n].exp)i=n;return {current:rankSteps[i],next:rankSteps[i+1]||null,index:i}}
+function render(){
+ document.getElementById('playerCount').textContent=data.players.length;
+ document.getElementById('seasonName').textContent=data.season;
+ document.getElementById('imports').textContent=data.imports;
+ document.getElementById('seasonInput').value=data.season;
+ let sorted=[...data.players].sort((a,b)=>b.exp[currentKind]-a.exp[currentKind]);
+ document.getElementById('rankingRows').innerHTML=sorted.map((p,i)=>{let r=rankFor(p.exp[currentKind]),need=r.next?Math.max(0,r.next.exp-p.exp[currentKind]):0;return `<tr><td>${i+1}</td><td class="player">${escapeHTML(p.name)}</td><td class="rank">${r.current.name}</td><td>${p.exp[currentKind]}</td><td>${r.next?r.next.name:'MAX RANK'}</td><td>${r.next?need+' EXP':'—'}</td></tr>`}).join('')||'<tr><td colspan="6">No players yet</td></tr>';
+ document.getElementById('playersList').innerHTML=data.players.map(p=>`<div style="padding:7px 0;border-bottom:1px solid #2b3e5b">${escapeHTML(p.name)} <span class="pill">BAT ${p.exp.BAT} · BOWL ${p.exp.BOWL} · UMPIRE ${p.exp.UMPIRE}</span></div>`).join('');
+ document.getElementById('seasonHistory').innerHTML=data.history.length?data.history.slice().reverse().map(h=>`<div style="padding:8px 0;border-bottom:1px solid #2b3e5b"><b>${escapeHTML(h.name)}</b> · ${h.matches} imported report(s) · ${new Date(h.date).toLocaleDateString()}</div>`).join(''):'No completed seasons yet.';
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentKind=b.dataset.kind;render()});
+document.getElementById('addPlayer').onclick=()=>{let n=document.getElementById('newPlayer').value.trim();if(!n)return;if(data.players.some(p=>p.name.toLowerCase()===n.toLowerCase()))return alert('Player already exists.');data.players.push(blankPlayer(n));document.getElementById('newPlayer').value='';save()};
+function parseImport(raw){
+ let lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(!lines[0]?.startsWith('CRL_IMPORT'))throw Error('Missing CRL_IMPORT header.');
+ let out={match:'Imported match',season:data.season,players:[]};
+ for(let line of lines){
+  if(line.startsWith('MATCH:'))out.match=line.slice(6).trim();
+  else if(line.startsWith('SEASON:'))out.season=line.slice(7).trim();
+  else if(line.startsWith('PLAYER:')){
+   let bits=line.slice(7).split('|').map(x=>x.trim()),name=bits.shift();
+   if(!name)throw Error('A PLAYER line has no name.');
+   let item={name,BAT:0,BOWL:0,UMPIRE:0};
+   bits.forEach(b=>{let m=b.match(/^(BAT|BOWL|UMPIRE)\s*:\s*(-?\d+(?:\.\d+)?)$/i);if(!m)throw Error('Invalid value: '+b);item[m[1].toUpperCase()]=Number(m[2])});
+   out.players.push(item);
+  }
+ }
+ if(!out.players.length)throw Error('No PLAYER lines found.');
+ return out;
+}
+document.getElementById('previewBtn').onclick=()=>{
+ try{pending=parseImport(document.getElementById('importText').value);let text=`<b>${escapeHTML(pending.match)}</b> · ${escapeHTML(pending.season)}<br>${pending.players.length} player entries found:<br>`+pending.players.map(p=>`${escapeHTML(p.name)} — BAT ${p.BAT}, BOWL ${p.BOWL}, UMPIRE ${p.UMPIRE}`).join('<br>');let box=document.getElementById('preview');box.innerHTML=text;box.classList.remove('hidden');document.getElementById('applyBtn').disabled=false}
+ catch(e){pending=null;document.getElementById('preview').textContent='Import error: '+e.message;document.getElementById('preview').classList.remove('hidden');document.getElementById('applyBtn').disabled=true}
+};
+document.getElementById('applyBtn').onclick=()=>{
+ if(!pending)return;
+ rankupQueue=[];
+ pending.players.forEach(row=>{
+  let p=data.players.find(x=>x.name.toLowerCase()===row.name.toLowerCase());
+  if(!p){p=blankPlayer(row.name);data.players.push(p)}
+  ['BAT','BOWL','UMPIRE'].forEach(k=>{let old=rankFor(p.exp[k]).index;p.exp[k]+=row[k];let now=rankFor(p.exp[k]).index;if(now>old)rankupQueue.push({name:p.name,kind:k,rank:rankSteps[now].name})});
+ });
+ data.imports++;data.matches.push({match:pending.match,season:pending.season,date:Date.now(),players:pending.players});
+ save();document.getElementById('preview').textContent='Import applied successfully. Rankings updated.';document.getElementById('applyBtn').disabled=true;pending=null;showNextRank();
+};
+function showNextRank(){if(!rankupQueue.length){document.getElementById('overlay').classList.remove('show');return}let x=rankupQueue.shift();document.getElementById('rankupPlayer').textContent=x.name+' · '+x.kind;document.getElementById('rankupDetail').textContent=x.rank;document.getElementById('overlay').classList.add('show')}
+document.getElementById('rankupNext').onclick=showNextRank;
+document.getElementById('clearImport').onclick=()=>{document.getElementById('importText').value='';document.getElementById('preview').classList.add('hidden');pending=null;document.getElementById('applyBtn').disabled=true};
+document.getElementById('saveSeason').onclick=()=>{data.season=document.getElementById('seasonInput').value.trim()||'Season 1';save()};
+document.getElementById('finishSeason').onclick=()=>{if(!confirm('Finish '+data.season+' and save its recap?'))return;data.history.push({name:data.season,matches:data.matches.filter(m=>m.season===data.season).length,date:Date.now()});let n=data.history.length+1;data.season='Season '+n;save();alert('Season recap saved. New season started.')};
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='CRL2-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBackupBtn').onclick=()=>document.getElementById('backupFile').click();
+document.getElementById('backupFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.players||!Array.isArray(d.players))throw Error();data=d;save();alert('Backup restored.')}catch(err){alert('Invalid CRL backup file.')}};r.readAsText(f)};
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Delete all CRL 2 data on this device? Export a backup first if needed.')){localStorage.removeItem(KEY);data=load();save()}};
+render();
+</script>
+</body>
+</html>
